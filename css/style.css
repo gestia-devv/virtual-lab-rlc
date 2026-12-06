@@ -1,0 +1,81 @@
+    body, header, footer { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+
+    .view-enter { animation: viewIn .45s ease both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .modal-pop { animation: pop .28s cubic-bezier(.2,.9,.3,1.2) both; }
+    @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .float-slow { animation: floaty 5s ease-in-out infinite; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view-enter, .float-slow, .modal-pop { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---- Daftar isi ---- */
+    .toc-link { display: block; border-radius: .5rem; padding: .4rem .75rem; transition: background-color .2s, color .2s; }
+    .toc-link:hover { background: #f0f9ff; color: #0284c7; }
+    .dark .toc-link:hover { background: #334155; color: #38bdf8; }
+
+    /* ---- Konten teori ---- */
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+
+    .kt { line-height: 1.85; color: #334155; }
+    .dark .kt { color: #cbd5e1; }
+    .kt p { margin: .85rem 0; }
+    .kt h3 { font-weight: 800; margin: 1.5rem 0 .4rem; font-size: 1.1rem; color: #0f172a; }
+    .dark .kt h3 { color: #f1f5f9; }
+    .kt strong { color: #0f172a; }
+    .dark .kt strong { color: #f8fafc; }
+    .kt ul, .kt ol { padding-left: 1.4rem; margin: .75rem 0; }
+    .kt ul { list-style: disc; }
+    .kt ol { list-style: decimal; }
+    .kt li { margin: .3rem 0; }
+    .kt table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+    .kt th, .kt td { padding: .6rem .8rem; border: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+    .dark .kt th, .dark .kt td { border-color: #334155; }
+    .kt th { background: #f1f5f9; font-weight: 800; }
+    .dark .kt th { background: #0f172a; }
+
+    /* Kotak contoh (kuning), analogi (hijau), fakta menarik (biru muda) */
+    .callout { border-left: 4px solid #f59e0b; background: #fffbeb; border-radius: .75rem; padding: .9rem 1.1rem; margin: 1rem 0; }
+    .dark .callout { background: rgba(245,158,11,.1); }
+    .analogi { border-left: 4px solid #10b981; background: #ecfdf5; border-radius: .75rem; padding: .9rem 1.1rem; margin: 1rem 0; }
+    .dark .analogi { background: rgba(16,185,129,.1); }
+    .callout > :first-child, .analogi > :first-child { margin-top: 0; }
+    .callout > :last-child, .analogi > :last-child { margin-bottom: 0; }
+
+    .fact { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 1rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .dark .fact { background: rgba(14,165,233,.1); border-color: rgba(14,165,233,.35); }
+    .fact p { margin: .4rem 0 0; }
+
+    /* Penurunan matematis (details) */
+    details.deriv { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: .75rem; margin: 1rem 0; }
+    .dark details.deriv { border-color: #334155; background: rgba(15,23,42,.5); }
+    details.deriv > summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; cursor: pointer; padding: .7rem 1rem; font-weight: 800; color: #0284c7; }
+    .dark details.deriv > summary { color: #38bdf8; }
+    details.deriv .chev { transition: transform .2s; }
+    details.deriv[open] .chev { transform: rotate(180deg); }
+    details.deriv > .deriv-body { padding: 0 1rem 1rem; }
+
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: .25rem 0; margin: 1rem 0; }
+        /* ---- Kuis ---- */
+    .q-in { animation: qIn .35s ease both; }
+    @keyframes qIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .opt-pop { animation: optPop .35s cubic-bezier(.2,.9,.3,1.4); }
+    @keyframes optPop { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .opt-shake { animation: optShake .35s ease; }
+    @keyframes optShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    .star-pop { opacity: 0; animation: starPop .5s cubic-bezier(.2,.9,.3,1.5) forwards; }
+    @keyframes starPop { from { opacity: 0; transform: scale(.2) rotate(-40deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    .confetti { position: fixed; top: -14px; width: 9px; height: 14px; z-index: 70; pointer-events: none; animation: confettiFall linear forwards; }
+    @keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); } }
+    .ring-draw { transition: stroke-dashoffset 1s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .q-in, .opt-pop, .opt-shake, .star-pop { animation: none; opacity: 1; }
+      .confetti { display: none; }
+      .ring-draw { transition: none; }
+    }
